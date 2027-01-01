@@ -2,7 +2,7 @@
 
 Lokale Website für Ersatzteile von RC-Autos, Flugzeugen und Hubschraubern: Modell eingeben, Teil in der Zeichnung antippen, Angebote finden.
 
-**Dieses Projekt muss privat bleiben.** Die Zeichnungsbilder in `data/` gehören den Herstellern. Auch später gelöschte Bilder bleiben im Verlauf sichtbar. Für eine öffentliche Version ein neues Projekt ohne Bilder anlegen.
+**Dieses Projekt muss privat bleiben.** Die Zeichnungsbilder in `data/` gehören den Herstellern. Auch später gelöschte Bilder bleiben im Verlauf sichtbar. Für eine öffentliche Version ein neues Projekt ohne Bilder anlegen. Huhu
 
 ## Auf dem Mac weiterarbeiten
 
