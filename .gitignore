@@ -6,6 +6,7 @@ bau/
 test/*.jpg
 # Persoenliche Daten und abgerufene Shop-Daten
 data/*
+!data/plz.json
 !data/*/
 data/*/*
 !data/*/plan.json
