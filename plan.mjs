@@ -74,7 +74,8 @@ const pic = (b, id, s) => run['bild-' + s] ||= (async () => {
   const d = Buffer.from(await (await get(CDN + 'fit-in/3600x2400/' + x.p)).arrayBuffer()); if (d.length < 1000) throw new Error('Bild fehlt'); fs.writeFileSync(f, d); return f;
 })().finally(() => delete run['bild-' + s]);
 export const image = async (b, id, s) => { const o = own(b, id); if (!o) return pic(b, id, s); if (!o.sheets.some(x => x.id === s)) throw new Error('unbekannt'); return path.join(o.dir, s + '.png'); };
-const ocr = (f, z) => new Promise((ok, no) => execFile('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(DIR, 'ocr.ps1'), f, String(z)], { timeout: 60000, maxBuffer: 2e7, windowsHide: true }, (e, out, err) => e ? no(new Error('Texterkennung: ' + String(err).slice(0, 200))) : ok(out)));
+const WIN = process.platform === 'win32';
+const ocr = (f, z) => new Promise((ok, no) => execFile(...(WIN ? ['powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(DIR, 'ocr.ps1'), f, String(z)]] : ['osascript', ['-l', 'JavaScript', path.join(DIR, 'ocr-mac.js'), f]]), { timeout: 60000, maxBuffer: 2e7, windowsHide: true }, (e, out, err) => e ? no(new Error('Texterkennung: ' + String(err).slice(0, 200))) : ok(out)));
 export function place(out, known, all) {   // erkannte Woerter -> Teilenummern mit Position (Anteile der Bildgroesse)
   const L = out.trim().split(/\r?\n/), [W, Hh, turn] = L.shift().split(' ').map(Number), w = L.map(l => { const m = l.match(/^(-?\d+) (-?\d+) (\d+) (\d+) (.*)$/); return m && { x: +m[1], y: +m[2], w: +m[3], h: +m[4], t: m[5].replace(/^[^\w]+|[^\w]+$/g, '') }; }).filter(Boolean), r = [];
   const like = new Map(); for (const k of known.keys()) { const l = look(k); like.set(l, like.has(l) && like.get(l) !== k ? null : k); }
@@ -90,14 +91,15 @@ export function place(out, known, all) {   // erkannte Woerter -> Teilenummern m
 export async function sheet(b, id, s) {
   const o = own(b, id); if (o) { const x = o.sheets.find(x => x.id === s); if (!x) throw new Error('unbekannt'); return { ratio: x.ratio, found: x.parts.length, of: x.parts.length, spots: x.spots, parts: x.parts.map(nr => ({ nr, n: o.names[nr], en: '', alt: o.alt[nr], kin: o.kin.includes(nr) })) }; }
   const c = await car(b, id); if (!c.sheets.some(x => x.id === s)) throw new Error('unbekannt');
-  const d = await keep(`blatt-${id}-${s}`, 60, async () => {
+  const bau = async blind => {
     const [P, f] = await Promise.all([parts(), pic(b, id, s)]), known = new Map(), all = new Map();
     for (const k in P) if (P[k].startsWith(b.split('-')[0])) { const x = split(P[k], b); all.set(key(x.nr), x.n); }
     for (const k in c.parts) if (P[k] && c.parts[k].slice(1).map(String).includes(s)) { const x = split(P[k], b); known.set(key(x.nr), x.n); }
-    let best = null; for (const z of [1, 2]) { const o = place(await ocr(f, z), known, all), n = new Set(o.spots.map(x => x.nr).filter(x => known.has(x))).size; if (!best || n > best.n) best = { ...o, n }; if (n >= known.size * .8) break; }
+    let best = null; for (const z of blind ? [0] : WIN ? [1, 2] : [1]) { const o = blind ? { ratio: 1.5, spots: [] } : place(await ocr(f, z), known, all), n = new Set(o.spots.map(x => x.nr).filter(x => known.has(x))).size; if (!best || n > best.n) best = { ...o, n }; if (n >= known.size * .8) break; }
     const L = new Map(); for (const x of best.spots) L.set(x.nr, 1); for (const k of known.keys()) L.set(k, 1);
     return { ratio: best.ratio, found: best.n, of: known.size, spots: best.spots.map(x => ({ ...x, nr: show(x.nr) })), parts: [...L.keys()].map(k => ({ nr: show(k), n: german(known.get(k) || all.get(k) || ''), en: known.get(k) || all.get(k) || '' })).sort((x, y) => x.nr.localeCompare(y.nr, 'de', { numeric: true })) };
-  });
+  };
+  const d = await keep(`blatt-${id}-${s}`, 60, () => bau()).catch(e => { if (WIN) throw e; console.error('plan', e.message); return bau(true); });   // ohne Texterkennung wenigstens Bild und Teileliste
   return { ...d, parts: d.parts.map(x => x.en ? { ...x, n: german(x.en) } : x) };   // Name immer frisch uebersetzen, der Speicher haelt 60 Tage
 }
 export async function found(q, from, was = '') {   // nur Fahrzeuge mit Zeichnung; je Aufruf werden hoechstens acht Seiten geprueft

@@ -5,7 +5,8 @@ import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:
 import { SHOPS, parse } from './shops.mjs'; import * as plan from './plan.mjs'; import * as metz from './metz.mjs'; import * as ka from './ka.mjs'; import * as lh from './livehobby.mjs'; import * as woh from './woh.mjs'; import * as daten from './sichern.mjs'; import * as druck from './druck.mjs';
 const DIR = path.dirname(fileURLToPath(import.meta.url)), PORT = +process.env.RC_PORT || 8710, HOME = 'http://localhost:' + PORT + '/';
 const SCAN = fs.readFileSync(path.join(DIR, 'scan.js'), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
-const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+const MAC = process.platform === 'darwin', CHROME = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', os.homedir() + '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
 
 // ---------- unsichtbarer Browser ----------
@@ -200,7 +201,7 @@ const srv = http.createServer(async (rq, rs) => {
   fs.createReadStream(path.join(DIR, 'public', f)).pipe(rs);
 });
 setTimeout(() => { metz.load(); druck.load(); lh.load(); woh.load(); }, 4000).unref();   // Verzeichnisse vorladen, damit die erste Suche nicht wartet
-const show = () => { if (!process.env.RC_QUIET) spawn('cmd', ['/c', 'start', '', HOME], { stdio: 'ignore', detached: true }).unref(); };
+const show = () => { if (!process.env.RC_QUIET) (MAC ? spawn('open', [HOME], { stdio: 'ignore', detached: true }) : spawn('cmd', ['/c', 'start', '', HOME], { stdio: 'ignore', detached: true })).on('error', () => console.log('Bitte im Browser öffnen: ' + HOME)).unref(); };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   srv.on('error', e => { if (e.code === 'EADDRINUSE') { show(); setTimeout(() => process.exit(0), 800); } else throw e; });   // laeuft schon: nur Seite oeffnen
   srv.listen(PORT, '127.0.0.1', () => { console.log('RC-Finder läuft auf ' + HOME + ' (Fenster schließen = beenden)'); show(); leave(); });
