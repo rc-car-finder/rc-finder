@@ -1,0 +1,15 @@
+# Programm und Zwischenspeicher
+node.exe
+cache/
+bau/
+*.log
+test/*.jpg
+# Persoenliche Daten und abgerufene Shop-Daten
+data/*
+!data/*/
+data/*/*
+!data/*/plan.json
+# Bilder der Zeichnungen gehoeren den Herstellern
+*.png
+*.webp
+*.pdf

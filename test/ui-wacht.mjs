@@ -1,0 +1,21 @@
+// Oberflaeche im echten Chrome: node test/ui-plan.mjs "Modell" [Nummer] [Bildname] (Server muss auf 8711 laufen)
+import {spawn} from 'child_process';import fs from 'fs';import os from 'os';import path from 'path';
+const sl=ms=>new Promise(r=>setTimeout(r,ms)),prof=fs.mkdtempSync(path.join(os.tmpdir(),'rcui-')),D=path.dirname(process.argv[1]);
+const c=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--remote-debugging-port=0','--user-data-dir='+prof,'--no-first-run','--window-size=1280,900','about:blank'],{stdio:'ignore'});let T;
+for(let i=0;i<40&&!T;i++){await sl(300);try{const p=fs.readFileSync(prof+'/DevToolsActivePort','utf8').split('\n')[0];T=(await(await fetch('http://127.0.0.1:'+p+'/json')).json()).find(x=>x.type=='page')}catch{}}
+const ws=new WebSocket(T.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let n=0;const P={},log=[];ws.onmessage=e=>{const m=JSON.parse(e.data);P[m.id]?.(m.result||m);if(m.method=='Runtime.exceptionThrown')log.push(m.params.exceptionDetails.exception?.description);if(m.method=='Log.entryAdded'&&m.params.entry.level=='error'&&!/ERR_|Failed to load/.test(m.params.entry.text))log.push(m.params.entry.text)};
+const S=(method,params={})=>new Promise(r=>{P[++n]=r;ws.send(JSON.stringify({id:n,method,params}))}),da=async()=>{for(let i=0;i<60;i++){const r=await S('Runtime.evaluate',{expression:"location.protocol==='about:'||document.readyState==='complete'&&typeof WACHT!=='undefined'&&typeof LISTE!=='undefined'",returnByValue:true});if(r.result?.value)return;await new Promise(r=>setTimeout(r,250))}log.push('Seite nicht geladen')},ev=async x=>{await da();const r=await S('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)log.push('ev '+r.exceptionDetails.exception?.description);return r.result?.value};
+const shot=async f=>{const p=await S('Page.captureScreenshot',{format:'jpeg',quality:70});fs.writeFileSync(D+'/'+f+'.jpg',Buffer.from(p.data,'base64'))};
+const size=(w,h)=>S('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<600});
+const done=async()=>{for(let i=0;i<75&&await ev('cur.run');i++)await sl(700)};
+await S('Runtime.enable');await S('Log.enable');await S('Page.enable');await size(1280,900);
+await S('Page.navigate',{url:'http://localhost:8711/'});for(let i=0;i<80&&!(await ev("document.readyState==='complete'&&location.protocol==='http:'&&typeof $==='function'"));i++)await sl(250);await sl(1000);
+const [Q,NR,F]=process.argv.slice(2);let t=Date.now();const until=async(x,s=45)=>{for(let i=0;i<s*4&&!await ev(x);i++)await sl(250);return Math.round((Date.now()-t)/100)/10+'s'};
+
+await ev("store('garage',['LRP S8 Rebel BXe','OMPHobby M2 V3']);location.reload()");await sl(1500);
+// Regeln ohne Netz: erster Lauf nichts neu, danach neu, billiger, Ausfall behaelt alte
+console.log('Regeln:',await ev("(()=>{const I=(k,p)=>({key:k,title:k,url:'https://x/'+k,price:p,src:'ka',fit:{g:'fz',lv:0}}),w={};const s=()=>w.L.map(i=>i.k+i.p+(i.neu?'N':'')+(i.vor?'<'+i.vor:'')).sort().join(' ');const r=[];WACHT.nimm(w,[I('a',100),I('b',50)],true);r.push(s());WACHT.nimm(w,[I('a',80),I('b',50),I('c',9)],true);r.push(s());WACHT.nimm(w,[I('b',50)],false);r.push(s());WACHT.nimm(w,[I('b',60)],true);r.push(s());return r.join(' | ')})()"));
+await until("['LRP S8 Rebel BXe','OMPHobby M2 V3'].every(m=>WACHT.W[m]&&(WACHT.W[m].last||WACHT.W[m].err))",46);console.log('Dauer',Math.round((Date.now()-t)/1000)+'s');
+console.log(await ev("Object.entries(WACHT.W).map(([m,w])=>m+' '+(w.L||[]).length+' neu '+(w.L||[]).filter(i=>i.neu).length+' err '+w.err+' :: '+(w.L||[]).slice(0,9).map(i=>i.p+' '+i.g+i.lv+' '+i.t.slice(0,50)).join(' | ')).join('\\n')"));
+await ev("(()=>{const w=WACHT.W['LRP S8 Rebel BXe'];if(w?.L[0]){w.L[0].neu=1;LISTE.badge()}})()");console.log('Reiter:',await ev("$('n-merk').textContent"));await ev("$('n-merk').click()");await sl(400);await shot(F+'1');await size(390,844);await sl(300);await shot(F+'2');console.log('Breite',await ev('document.documentElement.scrollWidth'));
+console.log('Fehler:',log.length?log:'keine');await S('Browser.close');await sl(600);try{fs.rmSync(prof,{recursive:true,force:true})}catch{}process.exit();

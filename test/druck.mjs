@@ -1,0 +1,5 @@
+import * as m from '../druck.mjs';const net=globalThis.fetch;globalThis.fetch=async()=>{throw Error('aus')};const ce=console.error;console.error=()=>{};let bad=0;const no=(...a)=>{bad++;console.log('!!',...a)},D=m.load();
+if(!D?.voll||Object.keys(D.items).length<20000)no('Verzeichnis');
+await Promise.all([['traxxas slash',60,'auto'],['omp m2 v3',4,'heli'],['tamiya tt-02',40,'auto'],['arrma kraton 6s',50,'auto'],['multiplex easyglider',5,'flug']].map(async([q,n,a])=>{const r=await m.suche({q});if(r.ges<n)no(q,r.ges);if(Object.keys(r.bereich).some(b=>b!==a))no(q,r.bereich);if(r.items.some(i=>!/^https:\/\/www\.printables\.com\/model\/\d+-/.test(i.url)||i.img&&!/^https:\/\/media\.printables\.com\//.test(i.img)))no(q,'Link')}));
+const h=await m.suche({q:'tamiya hornet'});if(h.items.some(i=>/F.?18|sailing/i.test(i.title)))no('Hornet');const l=await m.suche({q:'querlenker'});if(l.bereich.drohne||l.items.slice(0,20).some(i=>i.k!=='arm'))no('Querlenker',l.bereich);const z=await m.suche({});if(z.items.length!==48||(await m.suche({from:48})).items[0].id===z.items[0].id)no('Blaettern');
+console.log(bad?bad+' Fehler':'Druckteile ok, '+z.ges);process.exit(bad?1:0);

@@ -1,0 +1,10 @@
+// Prueft fuer jede abgefragte Seite, ob die robots.txt sie fuer "*" erlaubt (laengste Regel gewinnt)
+import {SHOPS} from '../shops.mjs';import * as ka from '../ka.mjs';
+const T=Object.fromEntries(Object.entries(SHOPS).map(([k,s])=>[k,s.url('servo')]));
+for(const[k,s]of Object.entries(SHOPS))if(s.seiten)T[k+"_s3"]=s.url("servo")+s.seiten[0]+3;
+const N={};for(const[i,j]of[...ka.jobs('traxxas-slash',{plz:'30159',km:'100',ship:1},true),...ka.jobs('servo',{ship:1},false)].entries()){N['ka'+i]=j.url;N['ka'+i+'s']=j.url.replace(/\/([^/]+\/k0c249)/,'/seite:3/$1')}
+const X={...N,woh:'https://www.world-of-heli.de/heli-ersatzteile/ersatzteile-align/t-rex-700/index-1.html',livehobby:'https://www.live-hobby.de/Nach-Hersteller/Align/',markt:'https://www.markt.de/suche/servo/?minPrice=5&maxPrice=50',rcn:'https://www.rc-network.de/forums/x.132/',vinted:'https://www.vinted.de/catalog?search_text=servo',shpock:'https://www.shpock.com/de-de/results?q=servo',vicasso:'https://www.vicasso24.de/x-133003.html'};let bad=0;
+const rx=p=>new RegExp('^'+p.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\?\$$/,'$'));
+await Promise.all(Object.entries(process.argv[2]==='alle'?{...T,...X}:T).map(async([k,u])=>{try{const U=new URL(u),r=await fetch(U.origin+'/robots.txt',{signal:AbortSignal.timeout(15000),headers:{'user-agent':'Mozilla/5.0'}});if(!r.ok)return console.log(k,'robots.txt',r.status);
+const G=[];let cur=null,ag=false;for(let l of (await r.text()).split(/\r?\n/)){l=l.replace(/#.*/,'').trim();const m=l.match(/^(user-agent|allow|disallow)\s*:\s*(.*)$/i);if(!m)continue;const n=m[1].toLowerCase();if(n==='user-agent'){if(!ag)G.push(cur={a:[],r:[]});cur.a.push(m[2].toLowerCase());ag=true}else{ag=false;if(cur&&m[2])cur.r.push([n==='allow',m[2]])}}
+const p=U.pathname+U.search,R=G.filter(g=>g.a.includes('*')).flatMap(g=>g.r).filter(([,q])=>rx(q).test(p)).sort((a,b)=>b[1].length-a[1].length||b[0]-a[0])[0],ok=!R||R[0];if(!ok)bad++;console.log(ok?'ok       ':'VERBOTEN ',k.padEnd(11),p.slice(0,60),R?'<- '+R[1]:'')}catch(e){console.log(k,'nicht erreichbar',e.message)}}));process.exit(bad?1:0);

@@ -1,0 +1,4 @@
+// echte Abfrage aller Shops gleichzeitig: node test/shops.mjs [suchwort]
+import {SHOPS,parse,money} from '../shops.mjs';const q=encodeURIComponent(process.argv[2]||'servo');
+if(money('1.149,95')!==1149.95||money('689.95')!==689.95||money('5,99')!==5.99||money('1.200')!==1200)console.log('FEHLER money',money('1.149,95'),money('689.95'),money('1.200'));
+console.log((await Promise.all(Object.entries(SHOPS).map(async([k,s])=>{const t=Date.now();try{const r=await fetch(s.url(q),{signal:AbortSignal.timeout(20000)}),L=parse(await r.text(),s,r.url),n=f=>L.filter(f).length;return `${k} ${r.status} ${Date.now()-t}ms ${L.length} Preis ${n(x=>x.price>0)} Bild ${n(x=>x.img)} Lager ja ${n(x=>x.stock)} nein ${n(x=>x.stock===false)}\n`+L.slice(0,2).map(x=>`    ${x.title.slice(0,80)} | ${x.price} | ${x.url.slice(0,70)}`).join('\n')}catch(e){return k+' FEHLER '+e.message}}))).join('\n'));process.exit();

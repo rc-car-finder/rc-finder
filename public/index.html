@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RC-Finder</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <div class="top"><h1>RC-Finder</h1><nav><button id="n-suche" class="on">Suche</button><button id="n-modelle">Modelle</button><button id="n-druck">Selber drucken</button><button id="n-laden">Läden</button><button id="n-merk">Gemerkt</button></nav></div>
+  <div class="scene" role="group" aria-label="Was suchst du?">
+    <button class="pick" data-a="auto" aria-pressed="false"><svg viewBox="0 0 320 150" aria-hidden="true">
+      <ellipse cx="160" cy="136" rx="140" ry="8" fill="#7d3b1d" opacity=".55"/>
+      <path d="M52 100L92 84M268 100L226 84M92 104H230" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 84q4-14 26-17l46-7 34-27q6-5 15-5h45q9 0 13 8l12 24 41 6q14 3 14 17v11q0 5-6 5H50q-10 0-10-15z" fill="#d5301f"/>
+      <path d="M40 84q0 15 10 15h230q6 0 6-5v-8q-120 12-246-2z" fill="#9c1d12"/><path d="M124 60l27-21q4-3 9-3h12v25zM181 36h23q6 0 8 5l10 20h-41z" fill="#17303f"/><path d="M132 58l22-18h7l-17 19z" fill="#6fa9c4"/>
+      <path d="M60 70l54-8 100 4 62 8" stroke="#ffc21a" stroke-width="6" fill="none"/><path d="M226 34l44-12 4 10-40 14zM240 46l8 18M262 38l4 28" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="4"/>
+      <text x="184" y="88" font-family="Bahnschrift,Arial" font-weight="700" font-size="22" fill="#fff">27</text>
+      <g id="rad"><circle cx="78" cy="104" r="32" fill="#1d1d1f"/><circle cx="78" cy="104" r="30" fill="none" stroke="#45454a" stroke-width="5" stroke-dasharray="7 6"/><circle cx="78" cy="104" r="16" fill="#f3f1ea"/><path d="M78 90v28M64 104h28" stroke="#9b978b" stroke-width="4"/><circle cx="78" cy="104" r="5" fill="#d5301f"/></g><use href="#rad" x="166"/></svg><b>Autos</b></button>
+    <button class="pick" data-a="flug" aria-pressed="false"><svg viewBox="0 0 320 150" aria-hidden="true">
+      <path d="M30 78q2-10 24-13l60-7q18-16 46-16 24 0 38 15l66 6 20-38q3-6 10-6h14l-8 48 2 13q0 8-12 9l-110 10q-70 6-124-6-24-5-26-15z" fill="#fff"/>
+      <path d="M31 82q4 9 25 13 54 12 124 6l110-10q12-1 12-9-130 10-271 0z" fill="#c3d3da"/><path d="M118 58q16-13 42-13 20 0 32 12-36 4-74 1z" fill="#17303f"/><path d="M128 56q12-8 26-8l-8 9z" fill="#6fa9c4"/>
+      <path d="M264 63l20-38q3-6 10-6h14l-4 24z" fill="#d5301f"/><path d="M196 78l98-3-2 7-98 5z" fill="#d5301f"/><path d="M116 80q40-8 78 0l-46 40q-6 5-16 4l-24-2q-8-1-4-9z" fill="#ffc21a"/><path d="M104 113q-4 8 4 9l24 2q10 1 16-4l6-5z" fill="#d18d00"/><path d="M240 68h60q8 0 8 4t-8 4h-60z" fill="#ffc21a"/>
+      <path d="M30 78q-10-5-10 1t10 6z" fill="#d5301f"/><ellipse cx="22" cy="80" rx="4" ry="38" fill="#17303f" opacity=".28"/><path d="M94 97l-8 24M150 100l8 0" stroke="#1d1d1f" stroke-width="4"/><circle cx="84" cy="126" r="10" fill="#1d1d1f"/><circle cx="84" cy="126" r="4" fill="#f3f1ea"/></svg><b>Flugzeuge</b></button>
+    <button class="pick" data-a="heli" aria-pressed="false"><svg viewBox="0 0 320 150" aria-hidden="true">
+      <path d="M150 62L296 50v10L170 92z" fill="#ffc21a"/><path d="M168 82l128-24v2L170 92z" fill="#d18d00"/><path d="M284 28l16 0-4 44-10-2z" fill="#d5301f"/><ellipse cx="292" cy="54" rx="17" ry="17" fill="#17303f" opacity=".28"/><circle cx="292" cy="54" r="4" fill="#1d1d1f"/>
+      <path d="M54 86q4-38 62-40 48 0 62 20l4 22q-6 22-40 24H92q-34-2-38-26z" fill="#d5301f"/><path d="M54 88q60 14 128 0-6 22-40 24H92q-34-2-38-24z" fill="#9c1d12"/><path d="M58 80q8-28 50-30l-2 32q-26 2-48-2z" fill="#17303f"/><path d="M68 74q8-16 28-19l-6 20z" fill="#6fa9c4"/>
+      <path d="M128 46V24" stroke="#1d1d1f" stroke-width="7"/><path d="M118 40h20" stroke="#45454a" stroke-width="6"/><path d="M8 20q120-10 240 0l-2 7q-118-8-236 0z" fill="#1d1d1f"/><circle cx="128" cy="22" r="7" fill="#f3f1ea"/>
+      <path d="M92 112l-10 20M146 112l10 20" stroke="#1d1d1f" stroke-width="5"/><path d="M46 126q4 8 14 8h122" stroke="#1d1d1f" stroke-width="6" fill="none" stroke-linecap="round"/></svg><b>Hubschrauber</b></button>
+  </div>
+</header>
+<main id="p-suche">
+  <form id="form">
+    <div class="ask"><input id="q" type="search" maxlength="100" autocomplete="off" aria-label="Suchbegriff" placeholder="Modell oder Teil, z. B. Traxxas Slash 4x4"><button class="go">Suchen</button></div>
+    <div class="chips" id="vor" role="group" aria-label="Vorschläge" hidden></div><div class="chips" id="garage" role="group" aria-label="Meine Modelle"></div>
+    <details id="filter"><summary><b>Filter</b> <span id="f-text"></span></summary>
+    <h3>Art des Teils</h3><div class="chips" id="types" role="group" aria-label="Art des Teils"></div>
+    <div class="grid" id="spec"></div>
+    <h3>Ort und Preis</h3><div class="grid">
+      <label>PLZ<input id="plz" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="ganz Deutschland" title="Fünf Ziffern"></label>
+      <label>Umkreis<select id="km"><option value="20">20 km</option><option value="50" selected>50 km</option><option value="100">100 km</option><option value="200">200 km</option></select></label>
+      <label>Preis ab<input id="min" inputmode="numeric" pattern="\d*" maxlength="6" placeholder="€"></label><label>Preis bis<input id="max" inputmode="numeric" pattern="\d*" maxlength="6" placeholder="€"></label>
+      <label>Ohne diese Wörter<input id="ex" placeholder="z. B. tamiya, 1:18"></label>
+    </div>
+    <div class="ticks"><label><input type="checkbox" id="ship" checked> auch Angebote mit Versand</label><label><input type="checkbox" id="broken"> auch Defektes und Bastlerware</label></div>
+    <h3>Gebraucht oder neu</h3><div class="chips" id="kind" role="group" aria-label="Gebraucht oder neu"></div>
+    <details><summary>Portale und Shops auswählen</summary><h3>Gebraucht</h3><div class="ticks" id="srcs"></div><h3>Neu im Shop</h3><div class="ticks" id="shops"></div></details>
+    </details>
+  </form>
+  <section id="res" hidden>
+    <div id="tipp" class="chips" role="status" hidden></div><div id="model" hidden></div><section id="plan" hidden aria-label="Explosionszeichnung"></section>
+    <div class="bar"><label id="filz" hidden><input id="fil" type="search" maxlength="60" autocomplete="off" aria-label="In den Treffern suchen" placeholder="In den Treffern suchen, z. B. Querlenker"></label>
+      <details id="wo"><summary id="wo-t">Alle Portale</summary><div id="state" class="chips" role="group" aria-label="Treffer je Portal"></div></details>
+      <select id="sort" aria-label="Sortieren"><option value="">Passend zuerst</option><option value="new">Neueste zuerst</option><option value="reg">Region Hannover zuerst</option><option value="up">Günstigste zuerst</option><option value="down">Teuerste zuerst</option></select></div>
+    <p id="sum" role="status"></p><div id="groups"></div><div id="list" class="cards"></div><button id="more" class="wide" hidden>Mehr anzeigen</button>
+    <div class="links ende"><span>Weitersuchen bei</span><span id="ext"></span><button id="save" type="button">Suche merken</button></div>
+    <button id="why" class="wide quiet" hidden></button><div id="hid" class="cards" hidden></div>
+  </section>
+</main>
+<main id="p-modelle" hidden><h2>Alle Modelle</h2><p class="mt" id="m-zahl"></p><div class="grid"><label>Bereich<select id="m-a"><option value="auto">Autos</option><option value="flug">Flugzeuge</option><option value="heli">Hubschrauber</option></select></label><label>Marke<select id="m-b"></select></label><label>Modell enthält<input id="m-f" type="search" placeholder="z. B. Savage"></label></div><div class="chips" id="m-l"></div></main>
+<main id="p-druck" hidden><h2>Ersatzteile selber drucken</h2><p class="mt">Druckdateien für den 3D-Drucker von Printables. Angaben zur Passung stammen von den Erstellern, miss vor dem Drucken nach.</p>
+  <form id="d-form"><div class="ask"><input id="d-q" type="search" maxlength="80" autocomplete="off" aria-label="Modell oder Teil" placeholder="Modell oder Teil, z. B. Traxxas Slash Akkuhalter"><button class="go">Suchen</button></div></form>
+  <div class="chips" id="d-a" role="group" aria-label="Bereich"></div><div class="grid"><label>Teil<select id="d-k"></select></label><label>Sortieren<select id="d-sort"><option value="">Beliebteste zuerst</option><option value="neu">Neueste zuerst</option></select></label></div>
+  <p id="d-sum" role="status"></p><div class="links" id="d-wo"></div><div id="d-l" class="cards"></div><button id="d-more" class="wide" hidden>Mehr anzeigen</button></main>
+<main id="p-laden" hidden><h2>RC-Läden in Hannover und 100 km Umkreis</h2><p class="mt">Entfernung als Luftlinie ab Hannover-Mitte. Bei Läden mit dem Hinweis „vorher anrufen“ konnten wir nicht bestätigen, dass sie noch geöffnet haben.</p><div id="laden"></div></main>
+<main id="p-merk" hidden><h2>Neues für meine Modelle</h2><div id="m-wacht"></div><h2>Gesuchte Ersatzteile</h2><div id="m-teile"></div><h2>Gemerkte Suchen</h2><div id="saved"></div><h2>Gemerkte Anzeigen</h2><div id="favs" class="cards"></div><p id="m-sich" class="mt" hidden></p></main>
+<div id="off" role="alert" hidden>Das RC-Finder-Programm läuft nicht mehr. Starte es über die Verknüpfung auf dem Desktop neu.</div>
+<script src="rc.js"></script><script src="worte.js"></script><script src="katalog.js"></script><script src="laeden.js"></script><script src="nummern.js"></script><script src="modelle.js"></script><script src="app.js"></script><script src="lernen.js"></script><script src="plan.js"></script><script src="liste.js"></script><script src="wacht.js"></script><script src="druck.js"></script><script src="sichern.js"></script></body></html>
