@@ -1,0 +1,2 @@
+const R='../../';global.RC=require(R+'public/rc.js');const M=require(R+'public/modelle.js'),fs=require('fs');for(const d of fs.readdirSync(R+'data').filter(d=>/^(blade|sab|omp)-/.test(d))){const p=JSON.parse(fs.readFileSync(R+'data/'+d+'/plan.json'));for(const m of [p.model,...p.models]){const f=M.find(m);if(!f||f.m.n!==m)console.log(d,m,'=>',f&&f.m.n)}}
+const L=M.L.map(x=>x.n);console.log(L.filter(n=>/^(Blade|SAB|OMPH|GooSky|XL|Mikado|Align)/.test(n)).join(', '))

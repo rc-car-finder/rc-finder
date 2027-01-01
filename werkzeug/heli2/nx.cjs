@@ -1,0 +1,1 @@
+const R='../../data/';for(const a of process.argv.slice(2)){const[d,n]=a.split(':');const p=JSON.parse(require('fs').readFileSync(R+d+'/plan.json'));console.log('##',d,Object.entries(p.names).filter((e,i,x)=>i%Math.ceil(x.length/n)==0).map(e=>e.join(' ')).join(' | '))}

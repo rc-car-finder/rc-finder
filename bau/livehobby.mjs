@@ -1,0 +1,6 @@
+// Verzeichnis von live-hobby.de aus den Herstellerseiten (die Suche ist laut robots.txt gesperrt, Rubriken sind erlaubt): node bau/livehobby.mjs
+import fs from 'fs'; import { marke, H, UA } from '../livehobby.mjs';
+const get = async u => { const r = await fetch(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }, sleep = ms => new Promise(r => setTimeout(r, ms));
+const D = new URL('../data/livehobby/', import.meta.url), home = await get(H), L = [...new Set([...home.matchAll(/href="(https:\/\/www\.live-hobby\.de\/Nach-Hersteller\/[^"\/]+\/)"/g)].map(m => m[1]))], items = {}, marken = {};
+for (const u of L) try { await sleep(1000); const b = u.split('/').at(-2), I = await marke(b); for (const i of I) { const k = i.u.split('/').pop(); (items[k] ??= { ...i, b }); } marken[b] = { n: I.length, t: Date.now() }; console.log(b, I.length); } catch (e) { console.log('!!', u, e.message); }
+fs.writeFileSync(new URL('sortiment.json', D), JSON.stringify({ t: Date.now(), marken, items })); const V = Object.values(items); console.log(V.length, 'Artikel, lieferbar', V.filter(i => i.s === 1).length, 'ohne Preis', V.filter(i => i.p == null).length);

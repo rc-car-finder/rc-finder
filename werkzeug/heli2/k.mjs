@@ -1,0 +1,1 @@
+import{pos}from'./les.mjs';const[f,...s]=process.argv.slice(2);for(const p of await pos(f,i=>s.includes(''+i)))console.log('S',p.s,p.b,p.h,p.items.map(i=>i.t+'@'+(i.x|0)+','+(i.y|0)+(i.rot?'r'+i.rot:'')).join(' | ').slice(0,2600))

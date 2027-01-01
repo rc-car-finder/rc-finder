@@ -1,18 +1,30 @@
 # RC-Finder
 
-Lokale Website für Ersatzteile von RC-Autos, Flugzeugen und Hubschraubern: Modell eingeben, passende Teile, Teilenummern und Angebote finden.
+Lokale Website für Ersatzteile von RC-Autos, Flugzeugen und Hubschraubern: Modell eingeben, Teil in der Zeichnung antippen, Angebote finden.
 
-## Starten
+**Dieses Projekt muss privat bleiben.** Die Zeichnungsbilder in `data/` gehören den Herstellern. Auch später gelöschte Bilder bleiben im Verlauf sichtbar. Für eine öffentliche Version ein neues Projekt ohne Bilder anlegen.
 
-1. [Node.js](https://nodejs.org) ab Version 22 installieren.
-2. Im Projektordner `node server.mjs` ausführen.
-3. Im Browser `http://localhost:8710` öffnen.
+## Auf einem anderen PC weiterarbeiten (Windows)
 
-Die Seite ist nur vom eigenen PC aus erreichbar.
+1. [Git](https://git-scm.com), [Node.js](https://nodejs.org) ab Version 22 und Google Chrome installieren.
+2. `git clone https://github.com/zigeunerich1/rc-finder.git` und mit dem eigenen GitHub-Konto anmelden.
+3. `RC-Finder starten.cmd` doppelklicken. Die Seite öffnet sich unter `http://localhost:8710`.
 
-## Was hier fehlt
+Vor dem Arbeiten `git pull`, danach `git add -A`, `git commit -m "Was geändert wurde"` und `git push`.
 
-- **Bilder der Zeichnungen:** Sie gehören den Herstellern und sind nicht enthalten. Teilenummern, Namen und der Link zur Quelle stehen in `data/*/plan.json`.
-- **Gespeicherte Modelle und Merkliste:** Sie bleiben auf dem eigenen PC.
+Die Seite beendet sich einige Minuten nach dem Schließen selbst. Dann einfach neu starten.
 
-Kein Angebot der genannten Hersteller oder Shops. Markennamen gehören ihren Inhabern.
+## Was nicht dabei ist
+
+- **Eigene Modelle und Merkliste:** liegen nur auf dem jeweiligen PC (`data/nutzer/`).
+- **Shop-Daten:** lädt die Seite selbst neu, die ersten Suchen zeigen deshalb weniger.
+
+## Aufbau
+
+| Ordner | Inhalt |
+| --- | --- |
+| `server.mjs`, `*.mjs` | Server, Portale und Shops |
+| `public/` | Oberfläche, Modelldatenbank (`modelle.js`, `katalog.js`), Teileerkennung (`rc.js`) |
+| `data/<modell>/` | `plan.json` mit Teilen und Tippfeldern, dazu die Bilder |
+| `test/` | Tests, z. B. `node test/zeichnungen.mjs` |
+| `bau/`, `werkzeug/` | Hilfsskripte zum Erstellen von Katalog und Zeichnungen. Die PDF-Anleitungen fehlen, die Links stehen in `plan.json`. Gebraucht wird `pdfjs-dist`, entpackt nach `werkzeug/pdfjs/package` |

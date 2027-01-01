@@ -1,0 +1,1 @@
+import{pos}from'../mpx/pos.mjs';const[f,...s]=process.argv.slice(2);const P=await pos(f,i=>s.includes(String(i)));for(const p of P){console.log('S',p.s,p.b,p.h);console.log(p.items.map(i=>i.t+'@'+(i.x|0)+','+(i.y|0)).join(' | ').slice(0,3800))}

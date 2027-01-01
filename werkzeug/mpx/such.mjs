@@ -1,0 +1,3 @@
+import{pos}from'./pos.mjs';import fs from'fs';const NR=/(?:#\s*|^\(?)(1-0\d{4}|\d{1,2} ?\d{4})(?!\d)/;const o={};
+for(const f of fs.readdirSync(process.argv[2])){if(!f.endsWith('.pdf'))continue;let P;try{P=await pos(process.argv[2]+'/'+f)}catch(e){console.log('!!',f,e.message);continue}
+const r=P.map(p=>{const L=p.items.filter(i=>NR.test(i.t.trim())),X={};L.forEach(i=>{const k=Math.round(i.x/6);X[k]=(X[k]||0)+1});return[p.s,new Set(L.map(i=>i.t.match(NR)[1])).size,L.length?Math.max(...Object.values(X))/L.length:0,p.items.length]}).filter(a=>a[1]>=5);console.log(f.replace(/^\d+_/,'').slice(0,58).padEnd(58),P.length+'S',r.map(a=>`S${a[0]}:${a[1]}/${(a[2]*100|0)}%/${a[3]}`).join('  '))}

@@ -1,0 +1,3 @@
+import{pos}from'../mpx/pos.mjs';
+for(const f of process.argv.slice(2)){try{const P=await pos(f);const n0=P[0].items.map(i=>i.t).join(' ').slice(0,130);console.log('##',f,P.length,n0);
+console.log('   ',P.map(p=>{const k=p.items.filter(i=>/^(?:BLH|EFL|SPM|OSH|H[C]?\d)[A-Z]*-?\d{2,}/.test(i.t)).length,b=p.items.filter(i=>/^\d{1,3}[A-Z]?$/.test(i.t)).length,d=/Explosion|Exploded|Teileliste|Spare parts|Vue éclat|Esploso|Vista espl/i.test(p.items.map(i=>i.t).join(' '))?'E':'';return k>5||d?`${p.s}${d}:${k}/${b}/${p.items.length}`:''}).filter(Boolean).join(' '))}catch(e){console.log('!!',f,e.message.slice(0,60))}}

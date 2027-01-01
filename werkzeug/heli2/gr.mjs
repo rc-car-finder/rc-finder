@@ -1,0 +1,1 @@
+import{pos}from'../mpx/pos.mjs';for(const f of process.argv.slice(2)){const P=await pos(f);console.log(f,P.map(p=>{const t=p.items.map(i=>i.t).join(' '),k=p.items.filter(i=>/^\s*\[H[A-Z]?\d{3,4}/.test(i.t)).length;return k>5||/SPARE PARTS|EXPLODED/i.test(t)&&p.s>30?p.s+(k?':'+k:'')+(/EXPLODED/i.test(t)?'E':''):''}).filter(Boolean).join(' '))}
